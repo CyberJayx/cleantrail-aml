@@ -1,0 +1,11 @@
+{
+  "name": "cleantrail",
+  "private": true,
+  "type": "module",
+  "description": "CleanTrail \u2014 AML transaction monitoring & case management (Aegis Finance Suite, Cyberjay). Synthetic sample data only.",
+  "scripts": {
+    "test": "node --test tests/engine.test.mjs",
+    "demo": "node examples/demo.mjs"
+  },
+  "license": "MIT"
+}

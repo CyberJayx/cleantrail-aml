@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CleanTrail — AML Transaction Monitoring &amp; Case Management</title>
+<meta name="description" content="CleanTrail (Aegis Finance Suite): defensive AML transaction-monitoring and case-management demo by Cyberjay. Synthetic sample data only.">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip" href="#alerts-heading">Skip to alert queue</a>
+<header class="topbar">
+  <div class="brand">
+    <div class="logo" aria-hidden="true">CT</div>
+    <div>
+      <h1>CleanTrail</h1>
+      <p>AML transaction monitoring &amp; case management · Aegis Finance Suite · by Cyberjay</p>
+    </div>
+  </div>
+  <span class="badge-sample">SYNTHETIC SAMPLE DATA — not live sanctions / customer data</span>
+</header>
+
+<main>
+  <section class="stats" aria-label="Monitoring summary" id="stats"></section>
+
+  <section class="panel import-panel" aria-labelledby="import-heading">
+    <h2 id="import-heading">Import transactions</h2>
+    <p>Sample data is preloaded. Import your own CSV or JSON (columns: id, customerId, timestamp, amount, direction, counterparty, counterpartyCountry) to re-run all six rules locally in your browser — nothing is uploaded.</p>
+    <label class="file-label" for="import-file">Choose CSV / JSON file</label>
+    <input id="import-file" type="file" accept=".csv,.json,application/json,text/csv">
+    <button id="reset-sample" type="button">Reset to sample data</button>
+    <p id="import-status" role="status" aria-live="polite"></p>
+  </section>
+
+  <div class="layout">
+    <section class="panel" aria-labelledby="alerts-heading">
+      <h2 id="alerts-heading">Alert queue</h2>
+      <div class="filters" role="group" aria-label="Filter alerts by severity" id="filters"></div>
+      <ul class="alert-list" id="alert-list"></ul>
+      <h3>Alerts by severity</h3>
+      <div id="severity-chart" role="img" aria-label="Bar chart of alert counts by severity"></div>
+      <h3>Transaction volume by customer</h3>
+      <div id="volume-chart" role="img" aria-label="Bar chart of total transaction volume by customer"></div>
+    </section>
+
+    <section class="panel" aria-labelledby="case-heading">
+      <h2 id="case-heading">Case view</h2>
+      <div id="case-empty"><p>Select an alert to open its case.</p></div>
+      <div id="case-body" hidden>
+        <h3 id="case-title"></h3>
+        <p id="case-meta" class="muted"></p>
+        <h3>Evidence</h3>
+        <pre id="case-evidence" tabindex="0" aria-label="Alert evidence JSON"></pre>
+
+        <h3>Customer risk rating (KYC factors)</h3>
+        <div id="risk-panel"></div>
+
+        <h3>Counterparty network</h3>
+        <div id="network" role="img" aria-label="Network graph of customer and counterparties"></div>
+
+        <h3>Transaction timeline</h3>
+        <ol class="timeline" id="timeline"></ol>
+
+        <h3>Disposition</h3>
+        <label for="disposition-reason">Reason / analyst note</label>
+        <textarea id="disposition-reason" rows="3" placeholder="e.g. Customer provided invoices; escalate to MLRO for filing decision"></textarea>
+        <div class="actions">
+          <button id="btn-escalate" type="button">Escalate</button>
+          <button id="btn-close" type="button">Close as reviewed</button>
+          <button id="btn-reopen" type="button">Reopen</button>
+          <button id="btn-export" type="button">Export case JSON</button>
+        </div>
+        <p id="disposition-status" role="status" aria-live="polite"></p>
+
+        <h3>SAR-style narrative (draft aid)</h3>
+        <p class="muted">Generated from case facts for analyst review. Draft aid only — not a SAR filing.</p>
+        <button id="btn-sar" type="button">Generate draft narrative</button>
+        <label class="sr-only" for="sar-text">Draft SAR-style narrative</label>
+        <textarea id="sar-text" rows="12" readonly></textarea>
+      </div>
+    </section>
+  </div>
+
+  <footer>
+    <p>CleanTrail is a defensive portfolio project. Watchlist and jurisdiction lists are invented samples; see README for the OFAC SDN / maintained-list integration path. No real customers, no live sanctions data, no filing capability.</p>
+  </footer>
+</main>
+<script type="module" src="assets/app.js"></script>
+</body>
+</html>
